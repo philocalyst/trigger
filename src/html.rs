@@ -1,11 +1,11 @@
 use eyre::Result;
 use html::{
-    content::{Header, Heading1, Main, Navigation},
+    content::{Footer, Header, Heading1, Main, Navigation},
     forms::{Form, Input},
     inline_text::Anchor,
     media::Image,
     root::{Body, Html},
-    text_content::{Division, ListItem, UnorderedList},
+    text_content::{Division, ListItem, Paragraph, UnorderedList},
 };
 use tracing::info;
 
@@ -24,6 +24,10 @@ pub fn generate_main_page(movies: &[Movie], shows: &[Show]) -> Result<Html> {
     info!("Creating and appending main");
     let main = create_main(movies, shows);
     body.push(main);
+
+    info!("Creating and appending the footer");
+    let footer = create_footer();
+    body.push(footer);
 
     root.push(body.build());
     Ok(root.build())
@@ -83,4 +87,30 @@ pub fn create_header() -> Header {
                 .build(),
         )
         .build()
+}
+
+pub fn create_footer() -> Footer {
+    let mut footer = Footer::builder();
+
+    // Footer navigation
+    let mut nav = Navigation::builder();
+    nav.push(
+        Anchor::builder()
+            .href("/privacy")
+            .text("Privacy Policy")
+            .build(),
+    );
+    nav.push(
+        Anchor::builder()
+            .href("/terms")
+            .text("Terms of Service")
+            .build(),
+    );
+    nav.push(Anchor::builder().href("/contact").text("Contact").build());
+    footer.push(nav.build());
+
+    // Copyright
+    footer.push(Paragraph::builder().text("All rights reserved.").build());
+
+    footer.build()
 }
