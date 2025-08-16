@@ -4,6 +4,7 @@ use serde::Deserialize;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use crate::html::generate_page;
 use crate::types::{Episode, Movie, Script, Show};
 
 mod html;
@@ -144,6 +145,8 @@ fn find_television(tv_dir: &Path) -> Result<Vec<Show>> {
 fn main() -> Result<()> {
     let movies = find_movies(Path::new("./Movies"))?;
     let shows = find_television(Path::new("./Television"))?;
+
+    generate_page(&movies, &shows)?;
 
     Ok(())
 }
