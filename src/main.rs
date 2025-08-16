@@ -148,7 +148,13 @@ fn main() -> Result<()> {
 
     let main_page = generate_main_page(&movies, &shows)?;
 
-    write("test.html", main_page.to_string())?;
+    let with_css = format!(
+        "{}<style>{}</style>",
+        main_page.to_string(),
+        include_str!("/home/miles/Downloads/trigger/src/style.css")
+    );
+
+    write("test.html", with_css)?;
 
     Ok(())
 }

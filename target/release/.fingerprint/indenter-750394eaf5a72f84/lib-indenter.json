@@ -1,0 +1,1 @@
+{"rustc":7305627295796407025,"features":"[\"default\"]","declared_features":"[\"default\", \"std\"]","target":14176022903059846178,"profile":2040997289075261528,"path":8608448877587421655,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release/.fingerprint/indenter-750394eaf5a72f84/dep-lib-indenter","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
