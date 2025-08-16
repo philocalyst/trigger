@@ -222,10 +222,10 @@ fn sun_direction(lat: f64, lon: f64, dt: DateTime<Utc>) -> Vec3 {
     let alt = (lat_rad.sin() * dec.sin() + lat_rad.cos() * dec.cos() * ha.cos()).asin();
     let az = (ha.sin()).atan2(lat_rad.cos() * dec.sin() - lat_rad.sin() * dec.cos() * ha.cos());
 
-    // Convert to direction vector (ENU frame: x=east, y=north, z=up)
-    let x = alt.cos() * az.sin();
-    let y = alt.cos() * az.cos();
-    let z = alt.sin();
+    // Convert to renderer coordinates (Y = up)
+    let x = alt.cos() * az.cos();
+    let y = alt.sin();
+    let z = alt.cos() * az.sin();
 
     norm([x, y, z])
 }
