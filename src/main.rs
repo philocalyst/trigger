@@ -1,0 +1,149 @@
+use eyre::Result;
+use serde::Deserialize;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use crate::types::{Episode, Movie, Script, Show};
+
+mod types;
+
+const MEDIA_DIRECTORY: &str = "../Media";
+
+pub fn list_direct_files(dir_path: &Path) -> Result<Vec<PathBuf>> {
+    let mut files = Vec::new();
+
+    // Read the directory entries
+    for entry in std::fs::read_dir(dir_path)? {
+        let entry = entry?; // Propagate any errors from reading an entry
+
+        let path = entry.path(); // Get the full path of the entry
+
+        files.push(path);
+    }
+
+    Ok(files)
+}
+
+/// Find all movies in the Movies directory
+fn find_movies(movies_dir: &Path) -> Result<Vec<Movie>> {
+    let mut movies = Vec::new();
+
+    for entry in fs::read_dir(movies_dir)? {
+        let entry = entry?;
+        let movie_name = entry.file_name().to_string_lossy().to_string();
+        let movie_path = entry.path();
+
+        if movie_path.is_dir() {
+            // Each movie has a year subdir
+            for year_entry in fs::read_dir(&movie_path)? {
+                let year_entry = year_entry?;
+                let year_path = year_entry.path();
+                println!("{year_path:?}");
+
+                if year_path.is_dir() {
+                    let year: u32 = year_entry
+                        .file_name()
+                        .to_string_lossy()
+                        .parse()
+                        .unwrap_or(0);
+
+                    let info_path = year_path.join("info.toml");
+                    let poster_path = year_path.join("poster.png");
+                    let subs_path = year_path.join("main.srt");
+
+                    let info_str = fs::read_to_string(&info_path)?;
+                    let info: Script = toml::from_str(&info_str)?;
+
+                    movies.push(Movie {
+                        name: movie_name.clone(),
+                        year,
+                        info,
+                        poster: poster_path,
+                        subtitles: subs_path,
+                    });
+                }
+            }
+        }
+    }
+
+    Ok(movies)
+}
+
+/// Find all TV shows in the Television directory
+fn find_television(tv_dir: &Path) -> Result<Vec<Show>> {
+    let mut shows = Vec::new();
+
+    for entry in fs::read_dir(tv_dir)? {
+        let entry = entry?;
+        let show_name = entry.file_name().to_string_lossy().to_string();
+        let show_path = entry.path();
+
+        if show_path.is_dir() {
+            for year_entry in fs::read_dir(&show_path)? {
+                let year_entry = year_entry?;
+                let year_path = year_entry.path();
+
+                if year_path.is_dir() {
+                    let year: u32 = year_entry
+                        .file_name()
+                        .to_string_lossy()
+                        .parse()
+                        .unwrap_or(0);
+
+                    let poster_path = year_path.join("poster.png");
+                    let mut episodes = Vec::new();
+
+                    // Iterate seasons
+                    for season_entry in fs::read_dir(&year_path)? {
+                        let season_entry = season_entry?;
+                        let season_path = season_entry.path();
+
+                        if season_path.is_dir() {
+                            let season_name =
+                                season_entry.file_name().to_string_lossy().to_string();
+
+                            // Iterate episodes
+                            for ep_entry in fs::read_dir(&season_path)? {
+                                let ep_entry = ep_entry?;
+                                let ep_path = ep_entry.path();
+
+                                if ep_path.extension().map(|e| e == "toml").unwrap_or(false) {
+                                    let info_str = fs::read_to_string(&ep_path)?;
+                                    let info: Script = toml::from_str(&info_str)?;
+
+                                    let srt_path = ep_path.with_extension("srt");
+
+                                    episodes.push(Episode {
+                                        season: season_name.clone(),
+                                        episode_file: ep_path.clone(),
+                                        subtitles: srt_path,
+                                        info,
+                                    });
+                                }
+                            }
+                        }
+                    }
+
+                    shows.push(Show {
+                        name: show_name.clone(),
+                        year,
+                        poster: poster_path,
+                        episodes,
+                    });
+                }
+            }
+        }
+    }
+
+    Ok(shows)
+}
+
+fn main() -> Result<()> {
+    let movies = find_movies(Path::new("./Movies"))?;
+    let shows = find_television(Path::new("./Television"))?;
+
+    dbg!(movies);
+    dbg!(shows);
+
+    Ok(())
+}
