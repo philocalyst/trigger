@@ -1,10 +1,10 @@
 #![recursion_limit = "512"]
 use eyre::Result;
 use serde::Deserialize;
-use std::fs;
+use std::fs::{self, write};
 use std::path::{Path, PathBuf};
 
-use crate::html::generate_page;
+use crate::html::generate_main_page;
 use crate::types::{Episode, Movie, Script, Show};
 
 mod html;
@@ -146,7 +146,9 @@ fn main() -> Result<()> {
     let movies = find_movies(Path::new("./Movies"))?;
     let shows = find_television(Path::new("./Television"))?;
 
-    generate_page(&movies, &shows)?;
+    let main_page = generate_main_page(&movies, &shows)?;
+
+    write("test.html", main_page.to_string())?;
 
     Ok(())
 }
