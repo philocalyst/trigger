@@ -1,11 +1,11 @@
 #![recursion_limit = "512"]
 use chrono::{DateTime, Utc};
-use eyre::Result;
+use eyre::{Context, Result};
 use serde::Deserialize;
 use std::fs::{self, write};
 use std::path::{Path, PathBuf};
 
-use crate::gradiant::render_gradient;
+use crate::gradiant::{gradiant_from_image, render_gradient};
 use crate::html::generate_main_page;
 use crate::types::{Episode, Movie, Script, Show};
 
@@ -157,13 +157,13 @@ fn main() -> Result<()> {
         include_str!("/home/miles/Downloads/trigger/src/style.css")
     );
 
-    let lat = 40.7128; // New York City
-    let lon = -74.0060;
-    let now: DateTime<Utc> = Utc::now();
+    let input_path = Path::new("/home/miles/Downloads/redone.jpg");
 
-    let (gradient, top_rgb, bottom_rgb) = render_gradient(lat, lon, now);
+    // Load source image
+    let img = image::open(input_path)
+        .wrap_err_with(|| format!("Failed to open image: {}", input_path.display()))?;
 
-    dbg!(gradient);
+    gradiant_from_image(img, Path::new("gradiant.png"))?;
 
     write("test.html", with_css)?;
 
