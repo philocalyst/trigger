@@ -1,3 +1,4 @@
+#![recursion_limit = "512"]
 use eyre::Result;
 use serde::Deserialize;
 use std::fs;
@@ -142,6 +143,10 @@ fn find_television(tv_dir: &Path) -> Result<Vec<Show>> {
 fn main() -> Result<()> {
     let movies = find_movies(Path::new("./Movies"))?;
     let shows = find_television(Path::new("./Television"))?;
+
+    let html = movies[0].info.report.to_list_html().to_string();
+
+    println!("{html}");
 
     Ok(())
 }

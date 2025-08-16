@@ -2,32 +2,32 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
-#[derive(Serialize, Deserialize, Debug)]
-pub struct Triggers(Vec<Trigger>);
+#[derive(Serialize, Clone, Deserialize, Debug)]
+pub struct Triggers(pub(crate) Vec<Trigger>);
 
 #[derive(Serialize, Debug, Deserialize)]
 pub struct Script {
-    report: Triggers,
-    summary: String,
-    genres: Vec<u32>,
-    season_episode: Option<(u32, u32)>,
-    year: Option<u32>,
-    name: String,
-    kind: MediaType,
+    pub report: Triggers,
+    pub summary: String,
+    pub genres: Vec<u32>,
+    pub season_episode: Option<(u32, u32)>,
+    pub year: Option<u32>,
+    pub name: String,
+    pub kind: MediaType,
 }
 
 #[derive(Serialize, Debug, Deserialize)]
-enum MediaType {
+pub enum MediaType {
     Movie,
     Show(u32), // episode number
 }
 
-#[derive(Serialize, Debug, Deserialize)]
-struct Trigger {
-    trigger: String,
-    context: Option<String>,
-    answer: String,
-    certainty: f32,
+#[derive(Serialize, Clone, Debug, Deserialize)]
+pub struct Trigger {
+    pub trigger: String,
+    pub context: Option<String>,
+    pub answer: String,
+    pub certainty: f32,
 }
 
 #[derive(Debug)]
