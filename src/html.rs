@@ -1,21 +1,58 @@
 use eyre::Result;
 use html::{
-    content::{Header, Heading1, Navigation},
+    content::{Header, Heading1, Main, Navigation},
     forms::{Form, Input},
     inline_text::Anchor,
+    media::Image,
     root::{Body, Html},
+    text_content::{Division, ListItem, UnorderedList},
 };
+use tracing::info;
 
 use crate::types::{Movie, Show};
 
-pub fn generate_page(movies: &[Movie], shows: &[Show]) -> Result<Html> {
+pub fn generate_main_page(movies: &[Movie], shows: &[Show]) -> Result<Html> {
     let mut root = Html::builder();
+
+    // The body is what we're actually adding to
     let mut body = Body::builder();
 
-    // Create the body container we're going to adding to
-    root.push(body.build());
+    info!("Creating and appending header");
+    let header = create_header();
+    body.push(header);
 
+    info!("Creating and appending main");
+    let main = create_main(movies, shows);
+    body.push(main);
+
+    root.push(body.build());
     Ok(root.build())
+}
+
+pub fn create_main(movies: &[Movie], shows: &[Show]) -> Main {
+    let mut posters = Vec::new();
+
+    movies
+        .iter()
+        .for_each(|movie| posters.push(movie.poster.clone()));
+    shows
+        .iter()
+        .for_each(|show| posters.push(show.poster.clone()));
+
+    let mut list = UnorderedList::builder();
+
+    for poster in posters {
+        let poster = poster.to_string_lossy().into_owned();
+
+        // We're wrapping each image element in a list item for correctness
+        let mut local_element = ListItem::builder();
+        let image = Image::builder().src(poster).build();
+        local_element.role("image").push(image);
+
+        list.push(local_element.build());
+    }
+
+    Main::builder().push(list.build()).build()
 }
 
 pub fn create_header() -> Header {
