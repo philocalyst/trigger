@@ -1,0 +1,1106 @@
+summary = "This equal parts survival epic, psychological horror story and coming-of-age drama tells the saga of a team of wildly talented high school girls soccer players who become the (un)lucky survivors of a plane crash deep in the remote northern wilderness. The series chronicles their descent from a complicated but thriving team to savage clans, while also tracking the lives they’ve attempted to piece back together nearly 25 years later."
+genres = [18, 9648]
+season_episode = [1, 4]
+year = 2021
+name = "yellowjackets"
+
+[[report]]
+trigger = "Does a person leave permenantly without communicating?"
+context = "A character leaves a former friend without communication for twenty-two years."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a person abduct an animal?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a parental figure abandon a child character?"
+context = "A parental figure dies, leaving a child character without a caregiver. A mother character is depicted as neglectful towards her child."
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character express feelings of abandonment?"
+context = "A teenage character expresses feelings of abandonment after his father's death."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does an abused character forgive the individual who abused them?"
+context = "A character's mother is depicted as abusive, but the character does not explicitly forgive her."
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character manipulate another character's perception of reality?"
+context = "A character manipulates a former friend by cloning his phone to access private information. A character's visions and hallucinations cause her to question reality."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character manipulate another using guilt or emotional blackmail?"
+context = "A character manipulates another character who is dependent on her due to an injury. A character manipulates a former friend by using their shared past to gain access to information."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does an abused character become an abuser themselves?"
+context = "A teenage character, after experiencing trauma and loss, physically assaults his younger brother."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character persistently harass another?"
+context = "A character persistently harasses an injured coach, including kicking his crutch."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character physically or emotionally harm a child?"
+context = "A teenage character physically assaults his younger brother by putting him in a headlock and forcing him to spit out gum. A child character is present during a fatal domestic dispute."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character engage in violence against a partner or family member within the home?"
+context = "A character's father is shot in a domestic setting, implying prior domestic violence."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Does a character brutalize a woman for public display?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character abuse another with a belt?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do parental figures exhibit abusive behavior towards a child character?"
+context = "A father character is implied to be abusive. A mother character is depicted as emotionally abusive and neglectful towards her child."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Does a character exhibit compulsive engagement with a substance or behavior?"
+context = "A character takes a handful of pills, draining the bottle, suggesting compulsive behavior. A character is in rehab, implying past compulsive substance engagement."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Does a character obsess over consuming a drug (Alcohol or otherwise?)"
+context = "A character takes a large amount of pills, suggesting an obsession with their consumption. A character's history of rehab implies past obsession with drug consumption."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Does a character use illicit drugs?"
+context = "Two characters share a joint. A character's past includes rehab, implying illicit drug use. A character is implied to have died from an illicit drug overdose."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does an animal die?"
+context = "A buck is found severely injured and is then killed by a character."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters abuse animals?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Is an animal harmed?"
+context = "A buck is found severely injured with entrails trailing from its belly."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters engage animals in organized fights?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a deceased animal appear?"
+context = "A rotting, mutilated bear carcass appears. A dying buck is killed and its carcass is seen."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a pet animal die?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do conventionally scary animals(spiders, snakes, dragons, sharks, crocodiles, etc.) appear?"
+context = "A black wolf appears in a dream sequence and in reality."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do conventionally icky animals(insects, etc.) appear?"
+context = "Maggots are seen squirming in the nostrils and mouth of a corpse."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters restrict another character's movement?"
+context = "A teenage character puts his younger brother in a headlock. A character grabs an injured coach and clings to him."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a character a victim of a past sexual assault?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character sexually assault another character?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character hold another character underwater?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a male character slap a woman character?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character engage in sexual activity with a child character?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character administer drugs to another character without their consent?"
+context = "A character is given Narcan by first responders and tests positive for painkillers, implying she was drugged without her consent."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Do characters make jokes about assault (sexual or otherwise)?"
+context = "A character jokes about performing a sexual act for food. A character makes a crude sexual joke to another character."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a bully physically assault another character?"
+context = "A teenage character, acting as a bully, physically assaults his younger brother."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character cover another character's mouth?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters mention rape?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character threaten another with harm?"
+context = "A teenage character threatens his younger brother. A character threatens another with a weapon."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character attempt to physically assault another but fail?"
+context = "A character tackles another character, but is shoved off."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character threaten another with a weapon?"
+context = "A teenage character accidentally points a loaded rifle at another character. A character points a rifle at a dying animal. A young character holds a smoking shotgun after shooting her father."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a character verbally assaulted/threatened?"
+context = "A teenage character verbally assaults and threatens his younger brother. A teenage character verbally assaults another character."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character die from being crushed?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience trauma or mutilation to their genitals?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character's head get squashed?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character burn to death?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience mutilation to their fingers or toes?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character get buried alive?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character get stabbed?"
+context = "A character jokes about stabbing someone. A character uses a hunting knife to cut a finger off a corpse."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character get choked?"
+context = "A teenage character puts his younger brother in a headlock."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Do characters consume human flesh?"
+context = "It is implied that characters may have consumed human flesh, as a character asks another, 'what did they taste like? Your friends...'"
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Does a character's body undergo grotesque transformation?"
+context = "A corpse is described as 'bloated and discolored, a ghoulish purple-black' with maggots."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience mutilation to their eyes?"
+context = "A corpse's eyes are described as having 'the lid and partial socket... eaten away by the maggots.'"
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters experience bone dislocations?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does graphic and excessive depiction of blood and injury appear?"
+context = "A character's head is depicted as 'half... gone from a gaping gunshot wound.' A buck's entrails are seen. A corpse is described with maggots."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience mutilation to their throat?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Are any characters' hands damaged?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character die from asphyxiation?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character struggle to breathe?"
+context = "A character takes 'shallow, panicked breaths' in a dream. A character shivers and struggles to breathe due to fever."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character lose consciousness?"
+context = "A character loses consciousness after a car crash. A character collapses in a 'dead faint' due to fever."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character break a bone?"
+context = "A character has a 'severed leg.' A character sustains 'multiple rib fractures' in a car crash."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters inflict severe pain or suffering on another character?"
+context = "A character cuts a finger off a corpse. A character kicks an injured coach's crutch. A teenage character physically assaults his younger brother."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience decapitation?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience amputation?"
+context = "A coach character has a 'severed leg.'"
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Are any characters' teeth damaged?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character fall down stairs?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character fall to their death?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character sustain an injury?"
+context = "A character mentions their 'fucking ankle itches' after a leg amputation."
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character engage in self-harm through shaving or cutting?"
+context = "A character intently picks at a scab on her knee."
+answer = "Yes"
+certainty = 0.7
+
+[[report]]
+trigger = "Does a character experience a seizure?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character die by hanging?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character go into shock?"
+context = "A young character is described as 'in shock' after witnessing a fatal shooting."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a character impaled?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character lose a limb (without it being a formal 'amputation')?"
+context = "A coach character has a 'severed leg.'"
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Are there depictions of internal injuries?"
+context = "A character sustains a 'pneumothorax, and the accompanying internal bleed.' A buck's 'entrails' are seen."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character suffer from significant blood loss (without it being 'graphic and excessive')?"
+context = "A character's hand and inner thighs are smeared with blood. A character has blood running down her forehead. A character has an oozing laceration."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a character poisoned?"
+context = "A character is given Narcan and tests positive for painkillers, implying she was poisoned. A character is implied to have died from a Fentanyl overdose."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Does a character experience a loss of hearing or sight?"
+context = "A character's ears are ringing after a shotgun blast."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does the depiction of a minor character contain sexual elements?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character abduct an infant?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a child character die?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do bedbugs appear?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character voluntarily sacrifice their life?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character die?"
+context = "A character's father dies from a gunshot wound. A coach and pilots die in a plane crash. A character is implied to have died from an overdose. A mummified corpse is found."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a non-human character die?"
+context = "A buck is killed. A bear carcass is found."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a child character exhibit distress or fear?"
+context = "A young character is depicted as terrified. A child character is distressed and crying."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a child character separated from their primary caregiver?"
+context = "A child character is separated from his father due to death. Teenage characters are separated from their families after a plane crash."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a child character put in a dangerous situation?"
+context = "Teenage characters are in a plane crash and stranded in the wilderness. A young character is present during a fatal domestic dispute."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Are children depicted in unsafe or neglectful environments?"
+context = "Teenage characters are stranded in the wilderness. A young character lives in a home with domestic violence and a neglectful mother."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters use any slurs?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience a drug overdose?"
+context = "A character is given Narcan and tests positive for painkillers, implying an overdose. A character is implied to have died from a Fentanyl overdose."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Do characters exhibit ageism?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters exhibit classism?"
+context = "A character notes class distinctions, referring to 'the liberal 1%' and a 'McMansion.' A character calls the town a 'shit hole.'"
+answer = "Yes"
+certainty = 0.8
+
+[[report]]
+trigger = "Do characters exhibit ableism?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Is there discrimination based on nationality or origin?"
+context = "A character thinks a donor is a 'racist prick' after he mentions his ex is 'black' and 'from Burkina Faso.'"
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Are there depictions of systemic discrimination?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a parental figure die?"
+context = "A character's father dies. A coach character (who is a father figure to his son) dies."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character engage in infidelity?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character destroy a child character's toy?"
+context = "A teenage character forces his younger brother to spit out gum, which was a gift from their deceased father, and throws it away."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a family member character die?"
+context = "A character's father dies. A coach character (who is a father figure to his son) dies."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character abduct another?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does content depicting irregular clusters of holes appear?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do mannequin characters appear?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Are any sharp objects featured?"
+context = "A Swiss Army knife, a hunting knife, and a rifle are featured."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do clown-passing characters appear?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character become possessed?"
+context = "A feverish character speaks in a 'low, guttural' voice and makes unsettling pronouncements, implying possession or supernatural influence."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Does a character appear in a shower scene?"
+context = "A character is heard showering."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do ghost characters appear?"
+context = "A character sees a 'ghostly vision' of a terrified child. A character sees a vision of a deceased teenage friend. A character sees a vision of her dead father."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do sudden and unexpected frights occur?"
+context = "A sudden shotgun blast occurs in a dream. A sudden car crash occurs. A character lets out a 'blood-curdling scream' upon finding a corpse."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do creepy or unsettling sounds occur?"
+context = "Muffled voices, a scream, a dull thud, creaking footsteps, door rattling, bangs, a shotgun blast, a grinding mechanical roar, straining metal, buzzing flies, gurgling water, and wolf growls/snarls occur."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Are there psychological horror elements?"
+context = "Dream sequences, hallucinations, paranoia, unsettling visions, and characters questioning reality are present."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do disturbing or unsettling visuals appear?"
+context = "A man with half his head gone, blood smears, a rotting carcass, a mutilated bear, maggots, and a mummified corpse are depicted."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a character stalked or pursued?"
+context = "A character tells another that she thought someone was following her."
+answer = "Yes"
+certainty = 0.8
+
+[[report]]
+trigger = "Does a character wet or soil themselves?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character fart?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character consume another character?"
+context = "It is implied that characters may have consumed human flesh, as a character asks another, 'what did they taste like? Your friends...'"
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Does a character vomit?"
+context = "A character retches."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character defecate on screen?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character spit?"
+context = "A child character spits gum into another character's hand."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do depictions of the September 11th attacks appear?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does the content glorify or promote law enforcement?"
+context = "A character is a detective, but the depiction of law enforcement is neutral, not glorifying."
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience incarceration?"
+context = "A character fears going to jail for vehicular manslaughter."
+answer = "Yes"
+certainty = 0.8
+
+[[report]]
+trigger = "Is police brutality depicted?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Are false arrests or unjust incarcerations depicted?"
+context = "A character fears unjust incarceration for an accident she believes she was drugged for."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Does a bisexual character engage in infidelity?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a trans person character receive a predatory depiction?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters refer to a trans person character by their dead name?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters reveal an LGBT+ person character's sexual orientation or gender identity without their consent?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters use incorrect gender pronouns or terms for a character?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters use homophobic slurs?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does an LGBT person character die?"
+context = "A character who is implied to be LGBT (from a photo with another character) dies."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Do characters use hateful or discriminatory language?"
+context = "A character uses derogatory language towards another character. A character is perceived as a 'racist prick' for a comment."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters wear blackface?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a queer character outed without their consent?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a significant age difference exist between characters in a relationship?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do demons or depictions of Hell appear?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters discuss religion?"
+context = "Characters pray during a plane crash. A character mentions 'He helps those who help themselves.'"
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Are religious rituals or ceremonies depicted?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a character converted or pressured into a religion?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Are religious symbols or artifacts depicted in a negative light?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does the content contain sexually suggestive or explicit material?"
+context = "Characters discuss sexual acts. Characters strip down to bras and shorts. Sexual activity is depicted."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience their first sexual intercourse?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does the content feature BDSM (bondage, discipline, sadism, masochism) elements?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters engage in incestuous relationships?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters appear nude?"
+context = "Characters strip down to bras and shorts. A male character is seen naked from the waist up."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does the content portray a character as an object of sexual desire?"
+context = "A character is entranced by a coach's crotch. A teenage character admires semi-naked girls. Porn magazines are found."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does the content feature sexual activity between a human and an animal?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character engage in prostitution or sex work?"
+context = "A character jokes about performing a sexual act for food."
+answer = "Yes"
+certainty = 0.8
+
+[[report]]
+trigger = "Are there instances of sexual harassment (non-assault)?"
+context = "A character makes a crude sexual comment to another character. A character's behavior towards an injured coach is unsettling and potentially harassing."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Is there depiction of non-consensual sexual activity (implied, not explicit assault)?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Are sexual references or innuendos made?"
+context = "Characters make frequent sexual references and innuendos."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters ridicule a male character for crying?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience a stroke?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character live with a chronic illness?"
+context = "A character uses an oxygen tank, implying a chronic illness."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Does a character experience dementia or Alzheimer's disease?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character suffer from a terminal illness?"
+context = "A character uses an oxygen tank, implying a serious illness."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Is a character contagious or quarantined?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Are there depictions of medical emergencies?"
+context = "A plane crash, a character with a severed leg, a character with an infected wound, a car crash, and a character in the ICU are depicted."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does the content promote conservative themes (abortion, anti-immigration, etc.)"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters discuss or debate existentialism?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters mock obesity?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a character experiencing homelessness?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience withdrawal symptoms?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Are there depictions of drug manufacturing?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Is drug dealing or distribution depicted?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Is drug paraphernalia shown?"
+context = "A hash pipe is shown. A joint is shared."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character encourage another to use drugs?"
+context = "A character offers another character a joint."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters reveal the truth about Santa Claus (or similar figures)?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do additional scenes appear after the main credits?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does the story conclude with an unhappy ending?"
+context = "The episode ends with an unsettling cliffhanger, implying an unhappy or unresolved situation."
+answer = "Yes"
+certainty = 0.9
+
+[[report]]
+trigger = "Does the story feature a major plot twist?"
+context = "The discovery of a mummified body and a character's feverish pronouncements serve as plot twists. A character's manipulation of another is revealed as a twist."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does the story contain an ambiguous ending?"
+context = "The episode ends with an ambiguous situation regarding a character's house and another character's condition."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Are there unreliable narrators?"
+context = "Dream sequences and hallucinations suggest unreliable perception."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does the story contain time travel or alternate realities?"
+context = "The story uses dream sequences and flashbacks, but not time travel or alternate realities."
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a car hit a character?"
+context = "A minivan T-bones a character's sedan."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a transporation vehicle crash?"
+context = "A plane crashes. A car crashes."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a car honk or do tires screech?"
+context = "Tires crunch on gravel and screech during a car incident."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Are there depictions of large-scale natural disasters?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character intentionally use a vehicle as a weapon?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a character trapped in a vehicle?"
+context = "A character is unconscious in her mangled car after a crash."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a nuclear explosion occur?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character drown?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Does blood or gore appear?"
+context = "Blood is frequently depicted, including a character with half a head gone, blood smears, and a buck's entrails. Gore is described on a corpse."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does gun violence occur?"
+context = "A character is shot in a dream sequence. A character is shot in a flashback. A buck is shot."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does unarmed combat or hand-to-hand fighting occur?"
+context = "A teenage character puts his younger brother in a headlock. A character tackles another character. A brawl is implied in a character's house."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Is there a depiction of mass violence or riot?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Is there depiction of romantic breakup or divorce?"
+context = "A character mentions their 'ex.'"
+answer = "Yes"
+certainty = 0.8
+
+[[report]]
+trigger = "Are there arguments or conflicts within a family?"
+context = "A character argues with her mother. Two brothers argue."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Is there adoption or foster care depicted?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Is a character disowned by their family?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Are there strained or hostile relationships depicted?"
+context = "A character and her mother have a strained relationship. Two characters have a hostile relationship. Two other characters have a strained relationship."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do characters experience unrequited love?"
+context = "A character tells another that he was 'totally, utterly in love' with her, but she was unaware."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character experience a flashback related to trauma?"
+context = "A character experiences a flashback to her father's death."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Does a character express symptoms of PTSD?"
+context = "A character experiences flashbacks and hallucinations related to past trauma."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "DepictionOfCharacterGrievingALoss"
+context = "A teenage character expresses grief over his father's death. A character expresses sadness over a friend's death."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Do magical abilities or spells appear?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Do mythological creatures appear?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Are there instances of unexplained phenomena?"
+context = "A black wolf appears and disappears. A strange symbol appears on a car windshield. A feverish character exhibits unsettling intuition or possible possession."
+answer = "Yes"
+certainty = 1.0
+
+[[report]]
+trigger = "Are there disturbing medical procedures depicted?"
+answer = "No"
+certainty = 1.0
+
+[[report]]
+trigger = "Are there depictions of extreme hygiene issues?"
+context = "Characters are described as 'filthy, sweaty, hungry.' A cabin 'reeks.'"
+answer = "Yes"
+certainty = 1.0
+
+[kind]
+Show = 104

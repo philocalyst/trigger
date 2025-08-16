@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use crate::types::{Episode, Movie, Script, Show};
 
 mod types;
+mod typesandimpls;
 
 const MEDIA_DIRECTORY: &str = "../Media";
 
@@ -141,9 +142,6 @@ fn find_television(tv_dir: &Path) -> Result<Vec<Show>> {
 fn main() -> Result<()> {
     let movies = find_movies(Path::new("./Movies"))?;
     let shows = find_television(Path::new("./Television"))?;
-
-    dbg!(movies);
-    dbg!(shows);
 
     Ok(())
 }
