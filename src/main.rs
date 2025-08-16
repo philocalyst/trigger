@@ -1,12 +1,15 @@
 #![recursion_limit = "512"]
+use chrono::{DateTime, Utc};
 use eyre::Result;
 use serde::Deserialize;
 use std::fs::{self, write};
 use std::path::{Path, PathBuf};
 
+use crate::gradiant::render_gradient;
 use crate::html::generate_main_page;
 use crate::types::{Episode, Movie, Script, Show};
 
+mod gradiant;
 mod html;
 mod types;
 mod typesandimpls;
@@ -153,6 +156,14 @@ fn main() -> Result<()> {
         main_page.to_string(),
         include_str!("/home/miles/Downloads/trigger/src/style.css")
     );
+
+    let lat = 40.7128; // New York City
+    let lon = -74.0060;
+    let now: DateTime<Utc> = Utc::now();
+
+    let (gradient, top_rgb, bottom_rgb) = render_gradient(lat, lon, now);
+
+    dbg!(gradient);
 
     write("test.html", with_css)?;
 

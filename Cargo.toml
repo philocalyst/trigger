@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+chrono = "0.4.41"
 eyre = "0.6.12"
 html = "0.6.3"
 serde = { version = "1.0.219", features = ["derive"] }
