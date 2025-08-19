@@ -1,6 +1,6 @@
 use eyre::Result;
 use html::{
-    content::{Footer, Header, Heading1, Main, Navigation},
+    content::{Footer, Header, Heading1, Heading2, Main, Navigation},
     forms::{Form, Input},
     inline_text::Anchor,
     media::Image,
@@ -113,4 +113,46 @@ pub fn create_footer() -> Footer {
     footer.push(Paragraph::builder().text("All rights reserved.").build());
 
     footer.build()
+}
+
+fn show_page_hero(show: &Show) -> Division {
+    let hero_image = Image::builder()
+        .src(show.poster.to_string_lossy().into_owned())
+        .build();
+
+    let title = Heading2::builder().text(show.name.clone()).build();
+
+    let meta_container = Division::builder()
+        .push(show.year.to_string())
+        .push(show.episodes.len().to_string())
+        .push(show.episodes[0].info.genres[0].to_string())
+        .build();
+
+    let summary = Paragraph::builder().text("info text").build();
+
+    Division::builder()
+        .push(hero_image)
+        .push(title)
+        .push(meta_container)
+        .push(summary)
+        .build()
+}
+
+fn show_movie_hero(movie: &Movie) -> Division {
+    let hero_image = Image::builder()
+        .src(movie.poster.to_string_lossy().into_owned())
+        .build();
+
+    let title = Heading2::builder().text(movie.name.clone()).build();
+
+    let meta_container = Division::builder().push(movie.year.to_string()).build();
+
+    let summary = Paragraph::builder().text("info text").build();
+
+    Division::builder()
+        .push(hero_image)
+        .push(title)
+        .push(meta_container)
+        .push(summary)
+        .build()
 }

@@ -159,12 +159,6 @@ fn main() -> Result<()> {
 
     let input_path = Path::new("/home/miles/Downloads/redone.jpg");
 
-    // Load source image
-    let img = image::open(input_path)
-        .wrap_err_with(|| format!("Failed to open image: {}", input_path.display()))?;
-
-    let image_gradiant = gradient_from_image(img)?;
-
     write("test.html", with_css)?;
 
     Ok(())
