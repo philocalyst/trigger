@@ -165,8 +165,6 @@ fn main() -> Result<()> {
 
     let image_gradiant = gradient_from_image(img)?;
 
-    dbg!(image_gradiant);
-
     write("test.html", with_css)?;
 
     Ok(())
