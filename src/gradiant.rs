@@ -357,13 +357,13 @@ pub fn render_gradient(lat: f64, lon: f64, dt: DateTime<Utc>) -> (String, [u8; 3
     (gradient, stops.first().unwrap().1, stops.last().unwrap().1)
 }
 
-use colorgrad::{CatmullRomGradient, Color, Gradient, GradientBuilder};
+use colorgrad::{CatmullRomGradient, Color, Gradient, GradientBuilder, LinearGradient};
 use eyre::{Result, WrapErr};
 use image::{imageops::FilterType, DynamicImage, GenericImageView, Rgba, RgbaImage};
 use imageproc::filter::gaussian_blur_f32;
 use std::path::Path;
 
-pub fn gradiant_from_image(img: DynamicImage, output_path: &Path) -> Result<()> {
+pub fn gradient_from_image(img: DynamicImage) -> Result<String> {
     // Step 1: Downsample to capture coarse color distribution
     let small = image::imageops::resize(&img, 50, 50, FilterType::Triangle);
 
@@ -390,33 +390,28 @@ pub fn gradiant_from_image(img: DynamicImage, output_path: &Path) -> Result<()> 
             let r = (r_sum / count) as u8;
             let g = (g_sum / count) as u8;
             let b = (b_sum / count) as u8;
-            colors.push(Color::from_rgba8(r, g, b, 255));
+            colors.push(colorgrad::Color::from_rgba8(r, g, b, 255));
         }
     }
 
     // Step 4: Build a smooth gradient from sampled row colors
-    let grad = GradientBuilder::new()
-        .colors(&colors)
-        .build::<CatmullRomGradient>()
-        .wrap_err("Failed to build gradient")?;
+    let grad: LinearGradient = colorgrad::GradientBuilder::new().colors(&colors).build()?;
 
-    // Step 5: Render gradient to final image
-    let width = 800;
-    let height = 600;
-    let mut out: RgbaImage = RgbaImage::new(width, height);
-
-    for y in 0..height {
-        let t = y as f32 / height as f32; // vertical mapping
-        let c = grad.at(t).to_rgba8();
-        for x in 0..width {
-            out.put_pixel(x, y, Rgba(c));
-        }
+    // Step 5: Sample N stops for CSS
+    let num_stops = 20;
+    let mut stops = Vec::new();
+    for i in 0..num_stops {
+        let t = i as f64 / (num_stops - 1) as f64;
+        let c = grad.at(t as f32);
+        let rgba = c.to_rgba8();
+        let r = rgba[0];
+        let g = rgba[1];
+        let b = rgba[2];
+        stops.push(format!("rgb({},{},{}) {}%", r, g, b, (t * 100.0).round()));
     }
 
-    out.save(output_path)
-        .wrap_err(format!("Failed to save output: {}", output_path.display()))?;
+    // Step 6: Build CSS linear-gradient string
+    let css = format!("linear-gradient(to bottom, {})", stops.join(", "));
 
-    println!("✅ Saved gradient to {}", output_path.display());
-
-    Ok(())
+    Ok(css)
 }

@@ -10,6 +10,7 @@ eyre = "0.6.12"
 html = "0.6.3"
 image = "0.25.6"
 imageproc = "0.25.0"
+palette = "0.7.6"
 serde = { version = "1.0.219", features = ["derive"] }
 toml = { version = "0.9.5", features = ["serde"] }
 tracing = "0.1.41"

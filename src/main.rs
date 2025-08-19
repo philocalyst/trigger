@@ -5,7 +5,7 @@ use serde::Deserialize;
 use std::fs::{self, write};
 use std::path::{Path, PathBuf};
 
-use crate::gradiant::{gradiant_from_image, render_gradient};
+use crate::gradiant::{gradient_from_image, render_gradient};
 use crate::html::generate_main_page;
 use crate::types::{Episode, Movie, Script, Show};
 
@@ -163,7 +163,9 @@ fn main() -> Result<()> {
     let img = image::open(input_path)
         .wrap_err_with(|| format!("Failed to open image: {}", input_path.display()))?;
 
-    gradiant_from_image(img, Path::new("gradiant.png"))?;
+    let image_gradiant = gradient_from_image(img)?;
+
+    dbg!(image_gradiant);
 
     write("test.html", with_css)?;
 
