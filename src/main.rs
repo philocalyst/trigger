@@ -147,6 +147,27 @@ fn find_television(tv_dir: &Path) -> Result<Vec<Show>> {
     Ok(shows)
 }
 
+use blake3::{self, Hash};
+
+fn create_identifier_movie(movie: &Movie) -> Hash {
+    let components = format!("{}{}", movie.name, movie.year);
+
+    let hash_input = components.as_bytes();
+
+    blake3::hash(hash_input)
+}
+
+fn create_identifier_show(show: &Show, episode_code: (u32, u32)) -> Hash {
+    let components = format!(
+        "{}{}{}{}",
+        show.name, show.year, episode_code.0, episode_code.1
+    );
+
+    let hash_input = components.as_bytes();
+
+    blake3::hash(hash_input)
+}
+
 fn main() -> Result<()> {
     let movies = find_movies(Path::new("./Movies"))?;
     let shows = find_television(Path::new("./Television"))?;
@@ -162,10 +183,17 @@ fn main() -> Result<()> {
 
         // Fill with default values
         for movie in &movies {
-            table.insert(movie.name.as_str(), (0, 0))?;
+            table.insert(create_identifier_movie(movie).to_hex().as_str(), (0, 0))?;
         }
         for show in &shows {
-            table.insert(show.name.as_str(), (0, 0))?;
+            for episode in &show.episodes {
+                table.insert(
+                    create_identifier_show(show, episode.info.season_episode.unwrap())
+                        .to_hex()
+                        .as_str(),
+                    (0, 0),
+                )?;
+            }
         }
     }
 
