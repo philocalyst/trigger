@@ -1,0 +1,2 @@
+- Every morning get the 10 or so most popular movies from TMDB. If any are missing from the collection, download their information and commit it (blank). But regardless update the top-ten ron file.
+- Then on the rendering side, those top ten are shown first, and afterwards it is merely descending based on popularity (hash set for redudancy.)

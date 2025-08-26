@@ -1086,6 +1086,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "redb"
+version = "3.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3fefa3e5ff4a369819c3d6df4195873d6f9abad109f13c0d505dbe119cfabb10"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "rgb"
 version = "0.8.52"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1384,6 +1393,7 @@ dependencies = [
  "image",
  "imageproc",
  "palette",
+ "redb",
  "serde",
  "serde_json",
  "toml 0.9.5",

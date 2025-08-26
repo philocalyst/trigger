@@ -5,6 +5,8 @@ use serde::Deserialize;
 use std::fs::{self, write};
 use std::path::{Path, PathBuf};
 
+use redb::{Database, Error, ReadableTable, TableDefinition};
+
 use crate::gradiant::{gradient_from_image, render_gradient};
 use crate::html::generate_main_page;
 use crate::types::{Episode, Movie, Script, Show};
@@ -148,6 +150,26 @@ fn find_television(tv_dir: &Path) -> Result<Vec<Show>> {
 fn main() -> Result<()> {
     let movies = find_movies(Path::new("./Movies"))?;
     let shows = find_television(Path::new("./Television"))?;
+
+    // Create the kv store for each show and movie
+    let db = Database::create("trigger.redb")?;
+    let write_txn = db.begin_write()?;
+
+    {
+        // Movie/show name to number of votes, left is downvotes, right is upvotes, named trigger
+        let entry: TableDefinition<&str, (u64, u64)> = TableDefinition::new("trigger");
+        let mut table = write_txn.open_table(entry)?;
+
+        // Fill with default values
+        for movie in &movies {
+            table.insert(movie.name.as_str(), (0, 0))?;
+        }
+        for show in &shows {
+            table.insert(show.name.as_str(), (0, 0))?;
+        }
+    }
+
+    write_txn.commit()?;
 
     let main_page = generate_main_page(&movies, &shows)?;
 
