@@ -37,6 +37,7 @@ pub struct Movie {
     pub info: Script,
     pub poster: PathBuf,
     pub subtitles: PathBuf,
+    pub id: String,
 }
 
 #[derive(Debug)]
@@ -44,6 +45,7 @@ pub struct Episode {
     pub season: String,
     pub episode_file: PathBuf,
     pub subtitles: PathBuf,
+    pub id: String,
     pub info: Script,
 }
 

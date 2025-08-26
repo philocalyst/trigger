@@ -5,11 +5,11 @@ use serde::Deserialize;
 use std::fs::{self, write};
 use std::path::{Path, PathBuf};
 
-use redb::{Database, Error, ReadableTable, TableDefinition};
+use redb::{Database, Error, ReadableTable, Table, TableDefinition};
 
 use crate::gradiant::{gradient_from_image, render_gradient};
 use crate::html::generate_main_page;
-use crate::types::{Episode, Movie, Script, Show};
+use crate::types::{Episode, Movie, Script, Show, Triggers};
 
 mod gradiant;
 mod html;
@@ -63,9 +63,14 @@ fn find_movies(movies_dir: &Path) -> Result<Vec<Movie>> {
                     let info_str = fs::read_to_string(&info_path)?;
                     let info: Script = toml::from_str(&info_str)?;
 
+                    let movie_hash = create_identifier_movie(year, &movie_name)
+                        .to_hex()
+                        .to_string();
+
                     movies.push(Movie {
                         name: movie_name.clone(),
                         year,
+                        id: movie_hash,
                         info,
                         poster: poster_path,
                         subtitles: subs_path,
@@ -122,7 +127,16 @@ fn find_television(tv_dir: &Path) -> Result<Vec<Show>> {
 
                                     let srt_path = ep_path.with_extension("srt");
 
+                                    let episode_hash = create_identifier_show(
+                                        &show_name,
+                                        year,
+                                        info.season_episode.unwrap(),
+                                    )
+                                    .to_hex()
+                                    .to_string();
+
                                     episodes.push(Episode {
+                                        id: episode_hash,
                                         season: season_name.clone(),
                                         episode_file: ep_path.clone(),
                                         subtitles: srt_path,
@@ -149,23 +163,31 @@ fn find_television(tv_dir: &Path) -> Result<Vec<Show>> {
 
 use blake3::{self, Hash};
 
-fn create_identifier_movie(movie: &Movie) -> Hash {
-    let components = format!("{}{}", movie.name, movie.year);
+fn create_identifier_movie(movie_year: u32, movie_name: &str) -> Hash {
+    let components = format!("{}{}", movie_year, movie_name);
 
     let hash_input = components.as_bytes();
 
     blake3::hash(hash_input)
 }
 
-fn create_identifier_show(show: &Show, episode_code: (u32, u32)) -> Hash {
-    let components = format!(
-        "{}{}{}{}",
-        show.name, show.year, episode_code.0, episode_code.1
-    );
+fn create_identifier_show(name: &str, year: u32, episode_code: (u32, u32)) -> Hash {
+    let components = format!("{}{}{}{}", name, year, episode_code.0, episode_code.1);
 
     let hash_input = components.as_bytes();
 
     blake3::hash(hash_input)
+}
+
+fn fill_table_with_questions(
+    mut table: Table<'_, &str, (u64, u64)>,
+    triggers: &Triggers,
+) -> Result<()> {
+    for trigger in &triggers.0 {
+        table.insert(trigger.trigger.as_str(), (0, 0))?;
+    }
+
+    Ok(())
 }
 
 fn main() -> Result<()> {
@@ -177,22 +199,20 @@ fn main() -> Result<()> {
     let write_txn = db.begin_write()?;
 
     {
-        // Movie/show name to number of votes, left is downvotes, right is upvotes, named trigger
-        let entry: TableDefinition<&str, (u64, u64)> = TableDefinition::new("trigger");
-        let mut table = write_txn.open_table(entry)?;
-
-        // Fill with default values
+        // Each movie and show episode gets its own table
+        // Each table contains mapping from questions to enumerated responses
         for movie in &movies {
-            table.insert(create_identifier_movie(movie).to_hex().as_str(), (0, 0))?;
+            let entry: TableDefinition<&str, (u64, u64)> = TableDefinition::new(movie.id.as_str());
+            let mut table = write_txn.open_table(entry)?;
+
+            fill_table_with_questions(table, &movie.info.report)?;
         }
         for show in &shows {
             for episode in &show.episodes {
-                table.insert(
-                    create_identifier_show(show, episode.info.season_episode.unwrap())
-                        .to_hex()
-                        .as_str(),
-                    (0, 0),
-                )?;
+                let entry: TableDefinition<&str, (u64, u64)> =
+                    TableDefinition::new(episode.id.as_str());
+                let mut table = write_txn.open_table(entry)?;
+                fill_table_with_questions(table, &episode.info.report)?;
             }
         }
     }
